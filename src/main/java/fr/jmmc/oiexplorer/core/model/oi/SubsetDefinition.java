@@ -26,6 +26,7 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="filter" type="{http://www.jmmc.fr/oiexplorer-data-collection/0.1}SubsetFilter" maxOccurs="unbounded"/&gt;
  *         &lt;element name="genericFilter" type="{http://www.jmmc.fr/oiexplorer-data-collection/0.1}GenericFilter" maxOccurs="unbounded" minOccurs="0"/&gt;
  *         &lt;element name="show" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/&gt;
+ *         &lt;element name="filterRelated" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/&gt;
  *       &lt;/sequence&gt;
  *     &lt;/extension&gt;
  *   &lt;/complexContent&gt;
@@ -38,7 +39,8 @@ import javax.xml.bind.annotation.XmlType;
 @XmlType(name = "SubsetDefinition", propOrder = {
     "filters",
     "genericFilters",
-    "show"
+    "show",
+    "filterRelated"
 })
 public class SubsetDefinition
     extends Identifiable
@@ -49,6 +51,7 @@ public class SubsetDefinition
     @XmlElement(name = "genericFilter")
     protected List<GenericFilter> genericFilters;
     protected Boolean show;
+    protected Boolean filterRelated;
 
     /**
      * Gets the value of the filters property.
@@ -131,6 +134,30 @@ public class SubsetDefinition
     public void setShow(Boolean value) {
         this.show = value;
     }
+
+    /**
+     * Gets the value of the filterRelated property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isFilterRelated() {
+        return filterRelated;
+    }
+
+    /**
+     * Sets the value of the filterRelated property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setFilterRelated(Boolean value) {
+        this.filterRelated = value;
+    }
     
 //--simple--preserve
     public boolean isHideFilteredData() {
@@ -141,6 +168,10 @@ public class SubsetDefinition
         setShow(value ? Boolean.FALSE : null);
     }
 
+    public boolean isFilterRelatedData() {
+        return ((isFilterRelated() != null) && (isFilterRelated().booleanValue()));
+    }
+    
     /**
      * Return the first SubsetFilter (or create a new instance)
      * @return SubsetFilter instance
@@ -167,8 +198,9 @@ public class SubsetDefinition
     public void copyValues(final fr.jmmc.oiexplorer.core.model.OIBase other) {
         final SubsetDefinition subset = (SubsetDefinition) other;
 
-        // copy show:
+        // copy show and related:
         this.show = subset.show;
+        this.filterRelated = subset.filterRelated;
 
         // deep copy filters:
         this.filters = fr.jmmc.jmcs.util.ObjectUtils.deepCopyList(subset.filters);
@@ -191,7 +223,10 @@ public class SubsetDefinition
         if (!Identifiable.areEquals(this.genericFilters, other.genericFilters, useVersion)) {
             return false;
         }
-        return this.isHideFilteredData() == other.isHideFilteredData();
+        if (this.isHideFilteredData() != other.isHideFilteredData()) {
+            return false;
+        }
+        return fr.jmmc.jmcs.util.ObjectUtils.areEquals(this.filterRelated, other.filterRelated);
     }
 
     /**
@@ -255,6 +290,7 @@ public class SubsetDefinition
 
         if (full) {
             sb.append(", show=").append(this.show);
+            sb.append(", related=").append(this.filterRelated);
             sb.append(", filters=");
             fr.jmmc.jmcs.util.ObjectUtils.toString(sb, full, this.filters);
             sb.append(", genericFilters=");

@@ -258,7 +258,7 @@ public final class OIFitsTableBrowser extends javax.swing.JPanel implements OIFi
     }
 
     /**
-     * Called whenever the target selection changes.
+     * Called whenever the table selection changes.
      * @param e the event that characterizes the change.
      */
     private void processListTableValueChanged(final ListSelectionEvent e) {

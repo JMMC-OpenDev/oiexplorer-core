@@ -1298,9 +1298,12 @@ public final class OIFitsCollectionManager implements OIFitsCollectionManagerEve
 
         SelectorResult result = null;
         final Selector selector = new Selector();
+        
+        final boolean filterRelatedData = subsetDefinition.isFilterRelatedData();
 
         for (SubsetFilter filter : subsetDefinition.getFilters()) {
             selector.reset();
+            selector.setFilterRelated(filterRelatedData);
 
             // Target:
             selector.setTargetUID(filter.getTargetUID());
